@@ -1,0 +1,27 @@
+{
+  "name": "iq-estimation-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "check": "npm run build && npm run security:audit",
+    "security:audit": "npm audit --audit-level=high",
+    "security:install-hooks": "git config core.hooksPath .githooks",
+    "security:secrets": "gitleaks detect --source . --redact --verbose"
+  },
+  "dependencies": {
+    "lucide-react": "0.468.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.31",
+    "@types/react-dom": "18.3.7",
+    "@vitejs/plugin-react": "4.7.0",
+    "typescript": "5.9.3",
+    "vite": "5.4.21"
+  }
+}

@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks protect --staged --redact --verbose
+  exit 0
+fi
+
+if command -v trufflehog >/dev/null 2>&1; then
+  trufflehog git file://. --since-commit HEAD --fail --no-update
+  exit 0
+fi
+
+if git diff --cached --name-only | grep -E '(^|/)\.env($|\.)' | grep -v '\.env\.example$' >/dev/null 2>&1; then
+  echo "Refusing to commit environment files. Commit .env.example only." >&2
+  exit 1
+fi
+
+echo "Install gitleaks or trufflehog to enable full pre-commit secret scanning." >&2

@@ -1,0 +1,10 @@
+title = "iq-estimation-site secret scanning"
+
+[allowlist]
+description = "Project placeholders and generated dependency metadata"
+paths = [
+  '''package-lock\.json$'''
+]
+regexes = [
+  '''security@example\.com'''
+]
