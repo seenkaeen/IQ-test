@@ -201,3 +201,26 @@ export type DecisionResult = {
   answers: DecisionAnswers;
   completedAt: string;
 };
+
+export type WorkingMemoryMode = "forward" | "backward";
+
+export type WorkingMemoryTrial = {
+  mode: WorkingMemoryMode;
+  length: number;
+  sequence: string;
+  expected: string;
+  response: string;
+  correct: boolean;
+  responseTimeMs: number;
+};
+
+export type WorkingMemoryResult = {
+  maxForwardSpan: number;
+  maxBackwardSpan: number;
+  totalTrials: number;
+  correctTrials: number;
+  accuracyPercentage: number;
+  averageResponseTimeMs: number;
+  completedAt: string;
+  trials: WorkingMemoryTrial[];
+};

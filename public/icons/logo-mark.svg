@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" role="img" aria-labelledby="title desc">
+  <title id="title">Cognitive Reasoning Estimate logo mark</title>
+  <desc id="desc">A geometric CR mark made from reasoning grid shapes.</desc>
+  <rect width="96" height="96" rx="20" fill="#20242a"/>
+  <circle cx="30" cy="31" r="12" fill="#41b8aa"/>
+  <rect x="52" y="19" width="24" height="24" rx="6" fill="#d39a35"/>
+  <path d="M23 68h26a14 14 0 0 0 0-28h-8" fill="none" stroke="#f8fafc" stroke-width="8" stroke-linecap="round"/>
+  <path d="M55 72V50h14a11 11 0 0 1 8 18l9 10" fill="none" stroke="#dd6b7b" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

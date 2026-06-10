@@ -5,16 +5,17 @@ This project is currently a static Vite/React single-page app. It has no backend
 ## 1. HTTPS and Transport Security
 
 - Production deployments must serve the app only over HTTPS and redirect HTTP to HTTPS.
-- `public/_headers` sets `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload`.
+- `public/_headers` intentionally does not enable HSTS by default. Enable `Strict-Transport-Security: max-age=63072000; includeSubDomains; preload` only after HTTPS works on the real custom domain and every intended subdomain.
 - `deployment/nginx-security.conf` is the self-hosted template for HTTP-to-HTTPS redirects, TLS 1.2/1.3 only, ECDHE forward secrecy ciphers, disabled directory listing, and hidden Nginx version tokens.
 - Static edge hosts must remove or suppress version-disclosure headers where the platform allows it.
 - This app does not set cookies. If cookies are added, they must be `Secure`, `HttpOnly`, and `SameSite=Strict` unless a documented flow requires `Lax`.
 
 ## 2. Security Headers
 
-- `public/_headers` applies the production headers on every route for static hosts that support this file.
+- `docs/security-headers.md` is the central hosting-agnostic reference for production security headers and custom-domain rollout.
+- `public/_headers` applies the production headers on every route for static hosts that support this file, including Netlify and Cloudflare Pages.
 - `vite.config.ts` applies equivalent headers during `vite preview` for local production checks.
-- Headers include strict CSP, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, restrictive `Permissions-Policy`, `Cross-Origin-Opener-Policy`, and `Cross-Origin-Resource-Policy`.
+- Headers include strict CSP with `frame-ancestors 'none'`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, restrictive `Permissions-Policy`, `Cross-Origin-Opener-Policy`, and `Cross-Origin-Resource-Policy`.
 - The CSP allows only same-origin scripts/styles/assets, blocks inline scripts and style attributes, blocks framing, blocks object embedding, and requires Trusted Types for script sinks where supported.
 - `index.html` also sets a referrer-policy meta fallback.
 
@@ -26,6 +27,7 @@ This project is currently a static Vite/React single-page app. It has no backend
 ## 4. Input Validation and Injection Prevention
 
 - The current app accepts only local answer selections and does not send data to a server.
+- Persisted `localStorage` results are validated before rendering and discarded if malformed.
 - React escapes rendered text by default, and the app does not use raw SQL, shell commands, XML parsing, template engines with user input, or file uploads.
 - If server input, database access, XML, templating, shell execution, or uploads are added, validation must be server-side with strict type/length/format/range checks, prepared statements or strict ORM query builders, disabled XML external entities, no direct user input in templates, and upload scanning/storage outside the web root with UUID filenames and attachment downloads.
 
@@ -86,7 +88,7 @@ This project is currently a static Vite/React single-page app. It has no backend
 ## 14. Additional Hardening
 
 - Directory listing is disabled in the Nginx template.
-- `public/robots.txt` disallows reserved sensitive paths (`/admin/`, `/api/`, `/internal/`) even though they do not exist today.
-- `public/.well-known/security.txt` provides a vulnerability disclosure contact placeholder. Replace `security@example.com` before production.
+- `public/robots.txt` disallows reserved sensitive paths (`/admin/`, `/api/`, `/internal/`) even though they do not exist today. Robots rules are crawler guidance only, not access control.
+- `public/.well-known/security.txt` provides a vulnerability disclosure contact placeholder. Replace `security@YOUR-DOMAIN.com` and the canonical URL before production.
 - Use UUIDs for future user-facing resource identifiers; do not expose sequential IDs.
 - Schedule quarterly dependency reviews and an annual penetration test for production deployments.

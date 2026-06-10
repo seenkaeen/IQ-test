@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Cognitive Reasoning Estimate app icon</title>
+  <desc id="desc">A dark rounded app icon with teal, gold, coral, and white reasoning symbols.</desc>
+  <rect width="512" height="512" rx="108" fill="#20242a"/>
+  <rect x="58" y="58" width="396" height="396" rx="84" fill="#2b3036"/>
+  <circle cx="170" cy="166" r="60" fill="#41b8aa"/>
+  <rect x="282" y="106" width="118" height="118" rx="28" fill="#d39a35"/>
+  <path d="M126 354h122a68 68 0 0 0 0-136h-38" fill="none" stroke="#f8fafc" stroke-width="42" stroke-linecap="round"/>
+  <path d="M293 374V258h74a57 57 0 0 1 42 96l48 54" fill="none" stroke="#dd6b7b" stroke-width="42" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

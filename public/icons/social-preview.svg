@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">Cognitive Reasoning Estimate social preview</title>
+  <desc id="desc">Social sharing image for the cognitive reasoning assessment site.</desc>
+  <rect width="1200" height="630" fill="#f6f7f9"/>
+  <rect x="76" y="76" width="1048" height="478" rx="34" fill="#ffffff" stroke="#d8dee4" stroke-width="3"/>
+  <g transform="translate(132 144)">
+    <rect width="126" height="126" rx="28" fill="#20242a"/>
+    <circle cx="42" cy="40" r="17" fill="#41b8aa"/>
+    <rect x="76" y="23" width="30" height="30" rx="8" fill="#d39a35"/>
+    <path d="M31 88h35a18 18 0 0 0 0-36H54" fill="none" stroke="#f8fafc" stroke-width="11" stroke-linecap="round"/>
+    <path d="M77 95V66h19a14 14 0 0 1 10 24l14 15" fill="none" stroke="#dd6b7b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <text x="300" y="190" fill="#0f766e" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="28" font-weight="800">TIMED EDUCATIONAL SELF-ASSESSMENT</text>
+  <text x="300" y="286" fill="#20242a" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="72" font-weight="850">Cognitive Reasoning Estimate</text>
+  <text x="300" y="360" fill="#64707d" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="34" font-weight="500">Practice pattern recognition, logic, spatial reasoning, memory, and decision judgment.</text>
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" font-size="26" font-weight="800">
+    <rect x="300" y="424" width="156" height="48" rx="8" fill="#eef2f3"/>
+    <text x="326" y="457" fill="#20242a">80 items</text>
+    <rect x="480" y="424" width="188" height="48" rx="8" fill="#eef2f3"/>
+    <text x="506" y="457" fill="#20242a">30 scenarios</text>
+    <rect x="692" y="424" width="252" height="48" rx="8" fill="#eef2f3"/>
+    <text x="718" y="457" fill="#20242a">Not a clinical IQ score</text>
+  </g>
+</svg>

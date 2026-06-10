@@ -5,7 +5,7 @@ const contentSecurityPolicy = [
   "default-src 'self'",
   "base-uri 'self'",
   "object-src 'none'",
-  "script-src 'self'",
+  "script-src 'self' 'sha256-R/rLXo/xZq9LtK99bcKIH76r66UZix7cM7lMhwcPkTY='",
   "style-src 'self'",
   "style-src-attr 'none'",
   "img-src 'self' data:",

@@ -59,6 +59,10 @@ button {
   cursor: pointer;
 }
 
+a {
+  color: var(--teal);
+}
+
 button:disabled {
   cursor: not-allowed;
   opacity: 0.52;
@@ -142,6 +146,13 @@ button:disabled {
   background: var(--text);
   color: var(--bg);
   font-size: 0.82rem;
+  overflow: hidden;
+}
+
+.brand-mark img {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .theme-toggle {
@@ -155,6 +166,7 @@ button:disabled {
 .secondary-action {
   padding: 0 16px;
   font-weight: 720;
+  text-decoration: none;
 }
 
 .primary-action {
@@ -176,9 +188,37 @@ button:disabled {
   transform: translateY(-1px);
 }
 
+.header-actions,
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.site-nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 38px;
+  padding: 0 10px;
+  border-radius: 6px;
+  color: var(--muted);
+  font-size: 0.92rem;
+  font-weight: 750;
+  text-decoration: none;
+  transition:
+    background 160ms ease,
+    color 160ms ease;
+}
+
+.site-nav a:hover {
+  background: var(--surface);
+  color: var(--text);
+}
+
 .tests-page,
 .test-page,
 .decision-page,
+.memory-page,
 .results-page {
   width: min(1180px, calc(100% - 36px));
   margin: 0 auto;
@@ -285,6 +325,14 @@ h3 {
   display: grid;
   gap: 18px;
   margin: 12px 0 28px;
+  scroll-margin-top: 92px;
+}
+
+.seo-overview,
+.faq-section,
+.legal-section,
+.site-footer {
+  scroll-margin-top: 92px;
 }
 
 .section-heading {
@@ -415,8 +463,16 @@ h3 {
   border-left: 5px solid var(--plum);
 }
 
+.memory-library-card {
+  border-left: 5px solid var(--gold);
+}
+
 .decision-number {
   background: color-mix(in srgb, var(--plum), transparent 82%);
+}
+
+.memory-number {
+  background: color-mix(in srgb, var(--gold), transparent 82%);
 }
 
 .active-test-heading {
@@ -478,7 +534,9 @@ h3 {
 }
 
 .disclaimer-section,
+.faq-section,
 .improvement-section,
+.legal-section,
 .score-breakdown,
 .review-section {
   margin-top: 24px;
@@ -490,6 +548,86 @@ h3 {
 
 .disclaimer-section {
   border-left: 5px solid var(--coral);
+}
+
+.seo-overview {
+  display: grid;
+  gap: 18px;
+  margin: 0 0 28px;
+}
+
+.faq-section {
+  display: grid;
+  gap: 18px;
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.faq-grid article {
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-strong);
+}
+
+.faq-grid p,
+.legal-section p,
+.site-footer {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.legal-section {
+  display: grid;
+  gap: 10px;
+}
+
+.legal-section p {
+  margin-bottom: 0;
+}
+
+.legal-heading {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.legal-heading svg {
+  flex: 0 0 auto;
+  color: var(--teal);
+  margin-top: 3px;
+}
+
+.legal-heading .eyebrow {
+  margin-bottom: 7px;
+}
+
+.legal-heading h2 {
+  margin-bottom: 0;
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 0 4px;
+  font-size: 0.92rem;
+}
+
+.site-footer a {
+  color: var(--muted);
+  font-weight: 750;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  color: var(--text);
 }
 
 .compact {
@@ -504,6 +642,235 @@ h3 {
 .decision-shell {
   display: grid;
   gap: 22px;
+}
+
+.memory-shell {
+  display: grid;
+  gap: 20px;
+}
+
+.memory-status-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.memory-card {
+  display: grid;
+  gap: 18px;
+  padding: clamp(22px, 4vw, 36px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.memory-intro-card {
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 320px) auto;
+  align-items: center;
+}
+
+.memory-intro-card p,
+.memory-stage-card p,
+.memory-feedback-card p,
+.memory-seo-section p,
+.memory-breakdown-panel p,
+.share-section p {
+  color: var(--muted);
+  line-height: 1.65;
+}
+
+.memory-mode-preview {
+  display: grid;
+  gap: 10px;
+}
+
+.memory-mode-preview span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 9px 10px;
+  border-radius: 6px;
+  background: var(--surface-strong);
+  color: var(--text);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-weight: 850;
+}
+
+.memory-stage-card {
+  justify-items: center;
+  text-align: center;
+}
+
+.digit-sequence {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(8px, 1.5vw, 14px);
+  width: 100%;
+  padding: 12px 0;
+}
+
+.digit-sequence span {
+  display: grid;
+  place-items: center;
+  width: clamp(42px, 8vw, 68px);
+  aspect-ratio: 1;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-strong);
+  color: var(--text);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: clamp(1.8rem, 6vw, 3rem);
+  font-weight: 900;
+}
+
+.memory-helper {
+  max-width: 560px;
+}
+
+.memory-recall-form {
+  display: grid;
+  gap: 14px;
+  width: min(520px, 100%);
+}
+
+.memory-recall-form label {
+  display: grid;
+  gap: 8px;
+  color: var(--muted);
+  font-weight: 800;
+  text-align: left;
+}
+
+.memory-input {
+  width: 100%;
+  min-height: 64px;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-strong);
+  color: var(--text);
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: clamp(1.8rem, 8vw, 3.2rem);
+  font-weight: 900;
+  letter-spacing: 0;
+  text-align: center;
+}
+
+.memory-input:focus {
+  border-color: var(--teal);
+  outline: 3px solid color-mix(in srgb, var(--teal), transparent 72%);
+}
+
+.memory-input-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.memory-feedback-heading {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+
+.memory-feedback-heading svg {
+  flex: 0 0 auto;
+  color: var(--teal);
+  margin-top: 4px;
+}
+
+.memory-wrong .memory-feedback-heading svg {
+  color: var(--coral);
+}
+
+.memory-answer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+
+.memory-answer-grid div {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  border-radius: var(--radius);
+  background: var(--surface-strong);
+}
+
+.memory-answer-grid span {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.memory-answer-grid strong {
+  overflow-wrap: anywhere;
+  font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+  font-size: clamp(1.15rem, 2vw, 1.55rem);
+}
+
+.memory-correct {
+  border-left: 5px solid var(--teal);
+}
+
+.memory-wrong {
+  border-left: 5px solid var(--coral);
+}
+
+.memory-reset-action {
+  justify-self: end;
+}
+
+.memory-seo-section,
+.memory-breakdown-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.memory-seo-section > div,
+.memory-breakdown-panel,
+.share-section {
+  padding: 22px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.memory-breakdown-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 18px 0 28px;
+}
+
+.memory-breakdown-panel {
+  display: grid;
+  gap: 10px;
+}
+
+.memory-breakdown-panel p {
+  margin-bottom: 0;
+}
+
+.share-section {
+  margin-top: 24px;
+}
+
+.share-textarea {
+  width: 100%;
+  min-height: 118px;
+  resize: vertical;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-strong);
+  color: var(--text);
+  line-height: 1.6;
 }
 
 .decision-count {
@@ -1089,8 +1456,13 @@ h3 {
   .test-layout,
   .test-topbar,
   .info-band,
+  .faq-grid,
   .interpretation,
   .decision-feedback-grid,
+  .memory-breakdown-grid,
+  .memory-intro-card,
+  .memory-seo-section,
+  .memory-status-grid,
   .result-stats,
   .test-card-grid {
     grid-template-columns: 1fr;
@@ -1122,6 +1494,10 @@ h3 {
     padding-inline: 14px;
   }
 
+  .site-nav {
+    display: none;
+  }
+
   .brand-button span:last-child {
     display: none;
   }
@@ -1129,6 +1505,7 @@ h3 {
   .tests-page,
   .test-page,
   .decision-page,
+  .memory-page,
   .results-page {
     width: min(100% - 24px, 1180px);
     padding-top: 20px;
@@ -1183,5 +1560,22 @@ h3 {
 
   .review-heading {
     display: grid;
+  }
+
+  .memory-answer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .memory-input-meta {
+    display: grid;
+  }
+
+  .memory-reset-action {
+    justify-self: stretch;
+  }
+
+  .site-footer {
+    display: grid;
+    justify-content: stretch;
   }
 }
